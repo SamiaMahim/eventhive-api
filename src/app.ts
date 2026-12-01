@@ -5,6 +5,7 @@ import { userRouter } from "./modules/users/user.route";
 import { authRoute } from "./modules/auth/auth.route";
 import logger from "./middleware/logger";
 import { eventRouter } from "./modules/events/event.route";
+import { bookingRouter } from "./modules/bookings/bookings.route";
 
 const app: Application = express() // declared app with expres 
 const port = 5000
@@ -20,6 +21,7 @@ app.use(logger);
 app.use('/api/v1/signup', userRouter)
 app.use('/api/v1/events', eventRouter)
 app.use('/api/v1/auth', authRoute)
+app.use('/api/v1/bookings', bookingRouter)
 
 
 app.get('/', (req: Request, res:Response) => { 

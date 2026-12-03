@@ -1,10 +1,10 @@
 import { Router } from "express";
-import auth from "../../middleware/auth.middleware";
-import validate from "../../middleware/validate.middleware";
-import { USER_ROLE } from "../../types";
-import { idParamSchema } from "../../utils/validators";
-import { bookingController } from "./booking.controller";
-import { createBookingSchema } from "./booking.validation";
+import auth from "../../middleware/auth.middleware.js";
+import validate from "../../middleware/validate.middleware.js";
+import { USER_ROLE } from "../../types/index.js";
+import { idParamSchema } from "../../utils/validators.js";
+import { bookingController } from "./booking.controller.js";
+import { createBookingSchema } from "./booking.validation.js";
 
 const router = Router();
 

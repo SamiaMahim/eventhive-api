@@ -1,6 +1,6 @@
 import type { Request } from "express";
-import type { AuthUser } from "../types";
-import AppError from "./AppError";
+import type { AuthUser } from "../types/index.js";
+import AppError from "./AppError.js";
 
 const getAuthUser = (req: Request): AuthUser => {
   if (!req.user) {

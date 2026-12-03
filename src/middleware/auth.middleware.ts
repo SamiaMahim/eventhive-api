@@ -1,8 +1,8 @@
 import type { NextFunction, Request, Response } from "express";
 import jwt from "jsonwebtoken";
-import config from "../config/env";
-import AppError from "../utils/AppError";
-import { USER_ROLE, type Role } from "../types";
+import config from "../config/env.js";
+import AppError from "../utils/AppError.js";
+import { USER_ROLE, type Role } from "../types/index.js";
 
 const extractToken = (header: string | undefined): string | null => {
   if (!header) {

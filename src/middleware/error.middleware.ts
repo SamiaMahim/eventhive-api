@@ -1,6 +1,6 @@
 import type { NextFunction, Request, Response } from "express";
 import { ZodError } from "zod";
-import AppError, { type FieldError } from "../utils/AppError";
+import AppError, { type FieldError } from "../utils/AppError.js";
 
 interface PgError {
   code: string;

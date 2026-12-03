@@ -1,7 +1,7 @@
-import { pool } from "../../config/db";
-import AppError from "../../utils/AppError";
-import withTransaction from "../../utils/withTransaction";
-import type { CreateBookingPayload } from "./booking.validation";
+import { pool } from "../../config/db.js";
+import AppError from "../../utils/AppError.js";
+import withTransaction from "../../utils/withTransaction.js";
+import type { CreateBookingPayload } from "./booking.validation.js";
 
 const BOOKING_COLUMNS = `id, event_id, attendee_id, tickets_booked, total_price, status, created_at, updated_at`;
 

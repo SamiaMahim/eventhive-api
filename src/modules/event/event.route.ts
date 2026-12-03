@@ -1,10 +1,10 @@
 import { Router } from "express";
-import auth from "../../middleware/auth.middleware";
-import validate from "../../middleware/validate.middleware";
-import { USER_ROLE } from "../../types";
-import { idParamSchema } from "../../utils/validators";
-import { eventController } from "./event.controller";
-import { createEventSchema, eventQuerySchema, updateEventSchema } from "./event.validation";
+import auth from "../../middleware/auth.middleware.js";
+import validate from "../../middleware/validate.middleware.js";
+import { USER_ROLE } from "../../types/index.js";
+import { idParamSchema } from "../../utils/validators.js";
+import { eventController } from "./event.controller.js";
+import { createEventSchema, eventQuerySchema, updateEventSchema } from "./event.validation.js";
 
 const router = Router();
 

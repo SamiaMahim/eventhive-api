@@ -1,5 +1,5 @@
 import type { PoolClient } from "pg";
-import { pool } from "../config/db";
+import { pool } from "../config/db.js";
 
 const withTransaction = async <T>(work: (client: PoolClient) => Promise<T>): Promise<T> => {
   const client = await pool.connect();

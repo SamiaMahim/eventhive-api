@@ -1,5 +1,5 @@
 import { Pool } from "pg";
-import config from "./env";
+import config from "./env.js";
 
 const needsSsl = /sslmode=require|neon\.tech|supabase|aivencloud/.test(config.database_url);
 

@@ -1,7 +1,7 @@
-import { pool } from "../../config/db";
-import AppError from "../../utils/AppError";
-import withTransaction from "../../utils/withTransaction";
-import type { CreateEventPayload, UpdateEventPayload } from "./event.validation";
+import { pool } from "../../config/db.js";
+import AppError from "../../utils/AppError.js";
+import withTransaction from "../../utils/withTransaction.js";
+import type { CreateEventPayload, UpdateEventPayload } from "./event.validation.js";
 
 const EVENT_COLUMNS = `id, title, description, category, date, location, total_seats,
   available_seats, price, organizer_id, created_at, updated_at`;

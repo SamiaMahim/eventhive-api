@@ -1,8 +1,8 @@
 import type { Request, Response } from "express";
-import getAuthUser from "../../utils/getAuthUser";
-import sendResponse from "../../utils/sendResponse";
-import { parseId } from "../../utils/validators";
-import { eventService } from "./event.service";
+import getAuthUser from "../../utils/getAuthUser.js";
+import sendResponse from "../../utils/sendResponse.js";
+import { parseId } from "../../utils/validators.js";
+import { eventService } from "./event.service.js";
 
 const createEvent = async (req: Request, res: Response) => {
   const event = await eventService.createEvent(req.body, getAuthUser(req).id);

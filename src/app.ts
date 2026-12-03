@@ -1,11 +1,15 @@
 import express, { type Application, type Request, type Response } from "express" ;
 
-import config from "./config";
-import { userRouter } from "./modules/users/user.route";
-import { authRoute } from "./modules/auth/auth.route";
+
+
+
 import logger from "./middleware/logger";
-import { eventRouter } from "./modules/events/event.route";
-import { bookingRouter } from "./modules/bookings/bookings.route";
+
+
+import { eventRouter } from "./modules/event/event.route";
+import { authRouter } from "./modules/auth/auth.route";
+import { bookingRouter } from "./modules/booking/bookings.route";
+
 
 const app: Application = express() // declared app with expres 
 const port = 5000
@@ -18,9 +22,9 @@ app.use(logger);
 
 // console.log(pool);
 
-app.use('/api/v1/signup', userRouter)
+
 app.use('/api/v1/events', eventRouter)
-app.use('/api/v1/auth', authRoute)
+app.use('/api/v1/auth', authRouter)
 app.use('/api/v1/bookings', bookingRouter)
 
 

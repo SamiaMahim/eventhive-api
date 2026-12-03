@@ -1,8 +1,5 @@
-# Environment variables
 .env
-
-
-
-# Dependencies
 node_modules/
-
+dist/
+logger.txt
+.DS_Store

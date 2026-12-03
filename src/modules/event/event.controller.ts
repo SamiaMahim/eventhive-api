@@ -1,36 +1,59 @@
 import type { Request, Response } from "express";
-import { eventService } from "./event.service";
-import { userInfo } from "node:os";
+import getAuthUser from "../../utils/getAuthUser";
 import sendResponse from "../../utils/sendResponse";
+import { parseId } from "../../utils/validators";
+import { eventService } from "./event.service";
 
+const createEvent = async (req: Request, res: Response) => {
+  const event = await eventService.createEvent(req.body, getAuthUser(req).id);
+  sendResponse(res, {
+    statusCode: 201,
+    message: "Event created successfully",
+    data: event,
+  });
+};
 
+const getAllEvents = async (req: Request, res: Response) => {
+  const search = typeof req.query.search === "string" ? req.query.search : undefined;
+  const events = await eventService.getAllEvents(search);
+  sendResponse(res, {
+    statusCode: 200,
+    message: "Events retrieved successfully",
+    data: events,
+  });
+};
 
+const getEventById = async (req: Request, res: Response) => {
+  const event = await eventService.getEventById(parseId(req.params.id));
+  sendResponse(res, {
+    statusCode: 200,
+    message: "Event retrieved successfully",
+    data: event,
+  });
+};
 
+const updateEvent = async (req: Request, res: Response) => {
+  const event = await eventService.updateEvent(parseId(req.params.id), req.body, getAuthUser(req).id);
+  sendResponse(res, {
+    statusCode: 200,
+    message: "Event updated successfully",
+    data: event,
+  });
+};
 
-
-const createEvent = async(req: Request, res: Response) =>{
-    try {
-     
-        const result = await eventService.createEventIntoDB(req.body, req.user?.id)
-         sendResponse(res,{
-      statusCode: 200,
-      success: true,
-      message: "Event created successfully",
-      data: result
-    });
-        
-        
-    } catch (error: any) {
-        sendResponse(res,{
-      statusCode: 401,
-      success: false,
-      message: error.message,
-      error: error,
-    });
-        
-    }
-}
+const deleteEvent = async (req: Request, res: Response) => {
+  await eventService.deleteEvent(parseId(req.params.id), getAuthUser(req).id);
+  sendResponse(res, {
+    statusCode: 200,
+    message: "Event deleted successfully",
+    data: null,
+  });
+};
 
 export const eventController = {
-    createEvent
-}
+  createEvent,
+  getAllEvents,
+  getEventById,
+  updateEvent,
+  deleteEvent,
+};

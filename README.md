@@ -2,8 +2,8 @@
 
 Backend for an event and ticket booking platform. Organizers create and manage events, attendees browse and book tickets, and seat inventory is kept consistent with PostgreSQL transactions.
 
-- **Live URL:** `<add your Render/Railway URL here>`
-- **Interview video:** `<add your Google Drive / YouTube link here>`
+- **Live URL:** `https://eventhive-api-nine-rho.vercel.app/`
+- **Interview video:** `https://drive.google.com/file/d/1kmEhilYRc5LQD-6k9qfiHmz3AOJGVoJQ/view?usp=drive_link`
 
 ## Tech stack
 

@@ -3,3 +3,8 @@ node_modules/
 dist/
 logger.txt
 .DS_Store
+tsup.config.ts
+vercel.json
+dist
+
+.vercel
